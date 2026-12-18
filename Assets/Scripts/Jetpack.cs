@@ -10,7 +10,16 @@ public class Jetpack : MonoBehaviour
         Right
     }
     #region Properties
-    public float Energy { get; set; }
+    public float Energy {
+        get
+        {
+            return _energy;
+        } 
+        set
+        {
+            _energy = Mathf.Clamp(value, 0, _maxEnergy);
+        }
+    }
     public bool Flying { get; set; }
     #endregion
 
@@ -21,7 +30,7 @@ public class Jetpack : MonoBehaviour
     [SerializeField] private float _energyRegenerationRatio;
     [SerializeField] private float _horizontalForce;
     [SerializeField] private float _flyForce;
-
+    [SerializeField] private float _energy;
 
     #endregion
 
@@ -43,6 +52,11 @@ public class Jetpack : MonoBehaviour
         if (Flying)
         {
             DoFly();
+        }
+
+        if(Mathf.Abs(_target.linearVelocity.y) < 0.1f)
+        {
+            Regenerate();
         }
     }
 
@@ -82,6 +96,10 @@ public class Jetpack : MonoBehaviour
         {
             _target.AddForce(Vector2.right * _horizontalForce);
         }
+    }
+    public void AddEnergy(float energy)
+    {
+        Energy += energy;
     }
     #endregion
 

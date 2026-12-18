@@ -181,6 +181,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6725996718819060133}
+  - component: {fileID: 2387647840727282493}
   m_Layer: 0
   m_Name: ItemSpawner
   m_TagString: Untagged
@@ -203,6 +204,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1342860061375516503}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2387647840727282493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5915472169817561276}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc108443b1d828b48af13dac18079be4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemSpawner
+  _minSpawnTime: 1
+  _maxSpawnTime: 7
+  _spawnList:
+  - {fileID: 9175744432011653278, guid: 9e2432645fae3134e98f43bf7738b8f0, type: 3}
+  - {fileID: 9175744432011653278, guid: 9838c01cb86f0484bb1b88e26b01fec5, type: 3}
+  - {fileID: 3472407919747306942, guid: faacf83338eaaae4293a15d764025388, type: 3}
+  - {fileID: 3472407919747306942, guid: 488d5895702a7fa408264e7e1844237d, type: 3}
 --- !u!1 &9211419126840431134
 GameObject:
   m_ObjectHideFlags: 0
